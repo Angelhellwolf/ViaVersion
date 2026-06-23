@@ -109,7 +109,7 @@ public final class UnsupportedServerSoftware implements UnsupportedSoftware {
 
     public static final class Reason {
 
-        public static final String DANGEROUS_SERVER_SOFTWARE = "You are using server software that - outside of possibly breaking ViaVersion - can also cause severe damage to your server's integrity as a whole.";
-        public static final String BREAKING_PROXY_SOFTWARE = "You are using proxy software that intentionally breaks ViaVersion. Please use another proxy software or move ViaVersion to each backend server instead of the proxy.";
+        public static final String DANGEROUS_SERVER_SOFTWARE = "你正在使用可能破坏 ViaVersion 的服务器软件，并且它还可能严重损害整个服务器的完整性。";
+        public static final String BREAKING_PROXY_SOFTWARE = "你正在使用会故意破坏 ViaVersion 的代理软件。请改用其他代理软件，或将 ViaVersion 移动到每个后端服务器，而不是安装在代理端。";
     }
 }

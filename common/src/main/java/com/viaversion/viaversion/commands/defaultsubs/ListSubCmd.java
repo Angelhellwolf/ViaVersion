@@ -35,7 +35,7 @@ public class ListSubCmd implements ViaSubCommand {
 
     @Override
     public String description() {
-        return "Shows lists of the versions from logged in players.";
+        return "显示已登录玩家使用的版本列表。";
     }
 
     @Override
@@ -53,7 +53,7 @@ public class ListSubCmd implements ViaSubCommand {
         }
 
         if (playerVersions.isEmpty()) {
-            sendMessage(sender, "&cNo players found!");
+            sendMessage(sender, "&c未找到玩家！");
             return true;
         }
 

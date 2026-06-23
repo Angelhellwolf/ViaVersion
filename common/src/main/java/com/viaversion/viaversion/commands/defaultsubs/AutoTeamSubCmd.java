@@ -30,7 +30,7 @@ public class AutoTeamSubCmd implements ViaSubCommand {
 
     @Override
     public String description() {
-        return "Toggle automatically teaming to prevent colliding.";
+        return "切换自动分队，以防止玩家碰撞。";
     }
 
     @Override
@@ -40,8 +40,8 @@ public class AutoTeamSubCmd implements ViaSubCommand {
         final Config config = (Config) Via.getConfig();
         config.set("auto-team", newValue);
         config.save();
-        sendMessage(sender, "&6We will %s", (newValue ? "&aautomatically team players" : "&cno longer auto team players"));
-        sendMessage(sender, "&6All players will need to re-login for the change to take place.");
+        sendMessage(sender, "&6现在将%s", (newValue ? "&a自动为玩家分队" : "&c不再自动为玩家分队"));
+        sendMessage(sender, "&6所有玩家需要重新登录后此更改才会生效。");
 
         return true;
     }

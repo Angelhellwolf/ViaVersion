@@ -10,7 +10,7 @@ loadbefore: [ ProtocolLib ]
 commands:
   viaversion:
     permission: viaversion.command # The permission is also referenced here to filter root suggestions (/via<tab>)
-    description: Shows ViaVersion Version and more.
+    description: 显示 ViaVersion 版本和更多信息。
     aliases: [ viaver, vvbukkit ]
 permissions:
   viaversion.admin:

@@ -35,7 +35,7 @@ public class PPSSubCmd implements ViaSubCommand {
 
     @Override
     public String description() {
-        return "Shows the packets per second of online players.";
+        return "显示在线玩家的每秒数据包数。";
     }
 
     @Override
@@ -64,13 +64,13 @@ public class PPSSubCmd implements ViaSubCommand {
                 clients++;
             }
         }
-        sendMessage(sender, "&4Live Packets Per Second");
+        sendMessage(sender, "&4实时每秒数据包数");
         if (clients > 1) {
-            sendMessage(sender, "&cAverage: &f" + (totalPackets / clients));
-            sendMessage(sender, "&cHighest: &f" + max);
+            sendMessage(sender, "&c平均：&f" + (totalPackets / clients));
+            sendMessage(sender, "&c最高：&f" + max);
         }
         if (clients == 0) {
-            sendMessage(sender, "&cNo clients to display.");
+            sendMessage(sender, "&c没有可显示的客户端。");
         }
         for (Map.Entry<ProtocolVersion, Set<String>> entry : playerVersions.entrySet()) {
             sendMessage(sender, "&8[&6%s&8]: &b%s", entry.getKey().getName(), entry.getValue());

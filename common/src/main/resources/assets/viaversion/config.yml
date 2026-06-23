@@ -1,248 +1,247 @@
-# Thanks for downloading ViaVersion
-# Ensure you look through all these options
-# If you need help:
+# 感谢下载 ViaVersion
+# 请务必通读这些选项
+# 如需帮助：
 # Discord - https://viaversion.com/discord
-# Docs - https://docs.viaversion.com
+# 文档 - https://docs.viaversion.com
 #
 #----------------------------------------------------------#
-#                     GLOBAL OPTIONS                       #
+#                       全局选项                           #
 #----------------------------------------------------------#
 #
-# Should ViaVersion check for updates?
+# ViaVersion 是否检查更新？
 check-for-updates: true
-# Send the supported versions with the Status (Ping) response packet
+# 是否在状态（Ping）响应包中发送支持的版本列表。
 send-supported-versions: false
-# Easier to configure alternative to 'block-protocols'. Uses readable version strings with possible '<' and '>' prefixes.
-# An example to block 1.16.4, everything below 1.16, as well as everything above 1.17.1 would be: ["<1.16", "1.16.4", ">1.17.1"]
-# You can use both this and the block-protocols option at the same time as well.
+# 相比 'block-protocols' 更容易配置的替代项。可使用可读版本字符串，并支持 '<' 与 '>' 前缀。
+# 例如，阻止 1.16.4、低于 1.16 的所有版本，以及高于 1.17.1 的所有版本：["<1.16", "1.16.4", ">1.17.1"]
+# 你也可以同时使用此项和 block-protocols。
 block-versions: []
-# Block specific Minecraft protocol version numbers.
-# List of all Minecraft protocol versions: https://minecraft.wiki/w/Protocol_version, or use a generator: https://via.krusic22.com
+# 阻止指定的 Minecraft 协议版本号。
+# 所有 Minecraft 协议版本列表：https://minecraft.wiki/w/Protocol_version，也可使用生成器：https://via.krusic22.com
 block-protocols: []
-# Change the blocked disconnect message
-block-disconnect-msg: "You are using an unsupported Minecraft version!"
-# If you use ProtocolLib, we can't reload without kicking the players.
-# (We don't suggest using reload either, use a plugin manager)
-# You can customize the message we kick people with if you use ProtocolLib here.
-reload-disconnect-msg: "Server reload, please rejoin!"
-# Settings for logging behavior. When debugging issues, we may ask you to change some of these.
-# Most of these are disabled by default to prevent log spam from bad user input.
+# 修改被阻止版本的断开连接提示。
+block-disconnect-msg: "你正在使用不受支持的 Minecraft 版本！"
+# 如果你使用 ProtocolLib，我们无法在不踢出玩家的情况下重载。
+# （也不建议使用 reload，推荐使用插件管理器）
+# 如果使用 ProtocolLib，可在这里自定义重载时踢出玩家的提示。
+reload-disconnect-msg: "服务器正在重载，请重新加入！"
+# 日志行为设置。排查问题时，我们可能会让你调整其中一些选项。
+# 默认大多关闭，以避免因异常用户输入刷屏。
 logging:
-  # Whether to log more info about kicks due to blocked protocol versions to the console.
+  # 是否在控制台记录因协议版本被阻止而拒绝加入的更多信息。
   log-blocked-joins: false
-  # Whether to log errors during entity data conversion.
+  # 是否记录实体数据转换期间的错误。
   log-entity-data-errors: true
-  # Whether to log errors during text component conversion.
+  # 是否记录文本组件转换期间的错误。
   log-text-component-conversion-errors: false
-  # Whether to warn for other issues when converting items, blocks, or other data between server and client.
+  # 是否在转换物品、方块或其他服务器/客户端数据时记录其他警告。
   log-other-conversion-warnings: false
-  # Maximum length of error messages in the console.
+  # 控制台错误消息的最大长度。
   max-error-length: 1500
 #
-# Used for auto updating config files. Do not touch.
+# 用于自动更新配置文件。请勿修改。
 config-version: 1
 init-config-version: 1
-# Whether to update config values that were left on their default to newly changed defaults. Recommended to keep enabled.
+# 是否将仍保持默认值的配置项迁移到新的默认值。建议保持启用。
 migrate-default-config-changes: true
-# If enabled, ViaVersion will send the native player version to the server on connect via a plugin message.
-# See the wiki for more info: https://github.com/ViaVersion/ViaVersion/wiki/Server-and-Player-Details-Protocol
+# 启用后，ViaVersion 会在玩家连接时通过插件消息把玩家原生版本发送给服务器。
+# 更多信息见 Wiki：https://github.com/ViaVersion/ViaVersion/wiki/Server-and-Player-Details-Protocol
 send-player-details: true
-# If enabled, ViaVersion will send the native server version to a player on connect via a plugin message.
-# See the wiki above for more info.
+# 启用后，ViaVersion 会在玩家连接时通过插件消息把服务器原生版本发送给玩家。
+# 更多信息见上方 Wiki。
 send-server-details: true
 #----------------------------------------------------------#
-#                    VELOCITY OPTIONS                      #
+#                      VELOCITY 选项                       #
 #----------------------------------------------------------#
 #
-# Velocity allows you to have different server versions inside.
-# Instead of you entering all the versions of these servers, we can ping them.
+# Velocity 允许内部服务器使用不同版本。
+# 你不必手动填写所有服务器版本，我们可以 ping 它们。
 #
-# What interval would you like us to ping at? (in seconds)
-# Use -1 to disable.
+# 希望多久 ping 一次？（秒）
+# 使用 -1 可禁用。
 velocity-ping-interval: 60
-# If the above is enabled, should we save the info to the config (in the section below)
+# 如果启用上方选项，是否将信息保存到配置（下方段落）。
 velocity-ping-save: true
-# To get a server's protocol, ViaVersion will do the following:
-# Look for the server in the following section, then look for the last ping if velocity-ping is enabled
-# otherwise use default.
+# 为获取服务器协议，ViaVersion 会先查看下方段落中的服务器，再查看 velocity-ping 启用时的上次 ping 结果；
+# 否则使用默认值。
 #
-# The format for the following is:
+# 格式如下：
 #  servername: protocolversion
-# You can find protocol ids on https://minecraft.wiki/w/Protocol_version
-# It will fall back to the default option if none found.
+# 可在 https://minecraft.wiki/w/Protocol_version 查找协议 ID。
+# 如果找不到，则回退到默认选项。
 velocity-servers: {}
 #
 #----------------------------------------------------------#
-#                  GLOBAL PACKET LIMITER                   #
+#                    全局数据包限制器                      #
 #----------------------------------------------------------#
-# Packets Per Second (PPS) and kilobyte packet size limiters.
-# Setting 'max-per-second' or 'sustained-max-per-second' to -1 will disable the individual limit.
-# Kick messages may include the %pps or %bps placeholders respectively, though they are more intended for debugging purposes.
+# 每秒数据包数（PPS）和每秒数据包大小（KB）限制器。
+# 将 'max-per-second' 或 'sustained-max-per-second' 设为 -1 可禁用对应限制。
+# 踢出消息可分别包含 %pps 或 %bps 占位符，不过它们主要用于调试。
 #
-# Limits the amount of packets sent per second.
-# Clients by default send around 20-90 packets per second.
+# 限制每秒发送的数据包数量。
+# 客户端默认每秒大约发送 20-90 个数据包。
 packet-limiter:
   enabled: true
-  # The maximum packets a client can send per second.
+  # 客户端每秒最多可发送的数据包数。
   max-per-second: 800
-  max-per-second-kick-message: "You are sending too many packets!"
+  max-per-second-kick-message: "你发送的数据包过多！"
   #
-  # We can also kick them if they repeatedly send too many packets over a longer period of time.
-  # E.g. if a player sends over 200 packets per second for 4 out of 7 seconds, we kick them.
-  # The maximum packets per second a client can send over a longer period of time.
+  # 如果玩家在较长时间内反复发送过多数据包，也可以踢出。
+  # 例如：玩家在 7 秒内有 4 秒每秒超过 200 个数据包，则踢出。
+  # 客户端在较长时间内每秒最多可发送的数据包数。
   sustained-max-per-second: 200
-  # Period to track in seconds.
+  # 统计周期（秒）。
   sustained-period-seconds: 7
-  # The number of seconds within the interval that the client can exceed the limit before being kicked.
+  # 在统计周期内允许客户端超限多少秒，超过后踢出。
   sustained-threshold: 4
-  sustained-kick-message: "You are sending too many packets, :("
-# Limits the size of packets in kilobytes sent per second.
+  sustained-kick-message: "你发送的数据包过多 :("
+# 限制每秒发送的数据包大小（KB）。
 packet-size-limiter:
   enabled: false
   max-per-second: -1
-  max-per-second-kick-message: "You are sending too large packets!"
+  max-per-second-kick-message: "你发送的数据包过大！"
   sustained-max-per-second: -1
   sustained-period-seconds: 5
   sustained-threshold: 3
-  sustained-kick-message: "You are sending too large packets, :("
+  sustained-kick-message: "你发送的数据包过大 :("
 #
 #----------------------------------------------------------#
-#                 MULTIPLE VERSIONS OPTIONS                #
+#                      多版本选项                          #
 #----------------------------------------------------------#
 #
-# Should we enable our hologram patch?
-# If they're in the wrong place, enable this
+# 是否启用全息显示补丁？
+# 如果它们显示在错误位置，请启用此项。
 hologram-patch: false
-# This is the offset, should work as default when enabled.
+# 这是偏移量，启用时默认应可正常工作。
 hologram-y: -0.96
-# Whether to make sure ViaVersion's UserConnection object is already available in the PlayerJoinEvent.
-# You may disable this for faster startup/join time if you are 100% sure no plugin requires this.
+# 是否确保 ViaVersion 的 UserConnection 对象在 PlayerJoinEvent 中已经可用。
+# 如果你 100% 确定没有插件需要此行为，可禁用以加快启动/加入速度。
 register-userconnections-on-join: true
-# Should we disable piston animation for 1.11/1.11.1 clients?
-# In some cases, when firing lots of pistons, it crashes them.
+# 是否为 1.11/1.11.1 客户端禁用活塞动画？
+# 在某些情况下，大量活塞触发会导致客户端崩溃。
 piston-animation-patch: false
-# Experimental - Should we fix shift quick move action for 1.12 clients (causes shift + double click not to work when moving items) (only works on 1.8-1.11.2 bukkit based servers)
+# 实验性：是否修复 1.12 客户端的 Shift 快速移动动作（会导致移动物品时 Shift + 双击不可用）（仅适用于 1.8-1.11.2 的 Bukkit 系服务器）。
 quick-move-action-fix: false
-# Should we use prefix for team color on 1.13 and above clients?
+# 是否为 1.13 及以上客户端使用队伍颜色前缀？
 team-colour-fix: true
-# 1.13 introduced new auto complete which can trigger "Kicked for spamming" for servers older than 1.13, the following option will disable it completely.
+# 1.13 引入的新自动补全可能在低于 1.13 的服务器上触发“Kicked for spamming”，下方选项可完全禁用它。
 disable-1_13-auto-complete: false
-# The following option will delay the tab complete request in x ticks if greater than 0, if other tab-complete is received, the previous is cancelled
+# 如果大于 0，下方选项会将 Tab 补全请求延迟 x tick；若收到新的补全请求，则取消上一次请求。
 1_13-tab-complete-delay: 0
-# For 1.13 clients the smallest (1 layer) snow doesn't have collisions, this will send these as 2 snowlayers for 1.13+ clients to prevent them bugging through them
+# 对 1.13 客户端，最薄（1 层）雪没有碰撞；此项会把它们作为 2 层雪发送给 1.13+ 客户端，防止穿模。
 fix-low-snow-collision: false
-# Infested blocks are instantly breakable for 1.13+ clients, resulting in them being unable to break them on sub 1.13 servers. This remaps them to their normal stone variants
+# 对 1.13+ 客户端，虫蚀方块可被瞬间破坏，导致它们在低于 1.13 的服务器上无法正确破坏。此项会把它们重映射为普通石头变体。
 fix-infested-block-breaking: true
-# In 1.14 the client page limit has been upped to 100 (from 50). Some anti-exploit plugins ban when clients go higher than 50. This option cuts edited books to 50 pages.
+# 1.14 将客户端书页上限从 50 提升到 100。某些反漏洞插件会在客户端超过 50 页时封禁。此项会把已编辑的书裁剪到 50 页。
 truncate-1_14-books: false
-# This prevents clients using 1.9-1.13 on 1.8 servers from receiving no knockback/having velocity bugs whilst sneaking under a block.
+# 防止 1.9-1.13 客户端在 1.8 服务器上蹲在方块下时没有击退/速度异常。
 change-1_9-hitbox: false
-# Similar to the above, but for 1.14+ players on 1.8-1.13 servers.
-# WARNING: This gives 1.14+ players the ability to sneak under blocks, that players under that version cannot (sneaking in places that are only 1.5 blocks high)!
-# Another thing to remember is that those players might be missed by projectiles and other hits directed at the very top of their head whilst sneaking.
+# 与上方类似，但适用于 1.14+ 玩家在 1.8-1.13 服务器上。
+# 警告：这会让 1.14+ 玩家能蹲进较旧版本玩家无法进入的 1.5 格高空间！
+# 还要注意，玩家蹲下时，射向其头顶最高处的弹射物和攻击可能会打空。
 change-1_14-hitbox: false
-# Fixes 1.14+ clients on sub 1.14 servers having a light value of 0 for non-full blocks.
+# 修复 1.14+ 客户端在低于 1.14 的服务器上看到非完整方块亮度为 0 的问题。
 fix-non-full-blocklight: true
-# Fixes walk animation not shown when health is set to Float.NaN
+# 修复生命值被设为 Float.NaN 时步行动画不显示的问题。
 fix-1_14-health-nan: true
-# Should 1.15+ clients respawn instantly / without showing a death screen?
+# 1.15+ 客户端是否立即重生/不显示死亡界面？
 use-1_15-instant-respawn: false
 #
-# Enable serverside block-connections for 1.13+ clients - all the options in this section are built around this option
+# 为 1.13+ 客户端启用服务端方块连接；本段所有选项都围绕此项。
 serverside-blockconnections: true
-# Sets the method for the block connections (world for highly experimental (USE AT OWN RISK) world-level or packet for packet-level)
+# 设置方块连接方法（world 为高度实验性的世界级方式，风险自负；packet 为数据包级方式）。
 blockconnection-method: packet
-# When activated, only the most important blocks are stored in the blockstorage. (fences, glass panes etc. won't connect to solid blocks)
+# 启用后，方块存储中只保存最重要的方块。（栅栏、玻璃板等不会连接到实心方块）
 reduce-blockstorage-memory: false
-# When activated with serverside-blockconnections, flower parts with blocks above will be sent as stems
-# Useful for lobbyservers where users can't build and those stems are used decoratively
+# 与 serverside-blockconnections 一起启用时，上方有方块的花会作为茎发送。
+# 适合大厅服：玩家无法建造，且这些茎用于装饰。
 flowerstem-when-block-above: false
-# Vines that are not connected to blocks will be mapped to air, else 1.13+ would still be able to climb up on them.
+# 未连接到方块的藤蔓会映射为空气，否则 1.13+ 客户端仍可顺着它们攀爬。
 vine-climb-fix: false
 #
-# Ignores incoming plugin channel messages of 1.16+ clients with channel names longer than 32 characters.
-# CraftBukkit had this limit hardcoded until 1.16, so we have to assume any server/proxy might have this arbitrary check present.
+# 忽略 1.16+ 客户端发来的、频道名超过 32 字符的插件频道消息。
+# CraftBukkit 在 1.16 前硬编码了此限制，因此必须假设任何服务器/代理都可能存在此检查。
 ignore-long-1_16-channel-names: true
 #
-# Force 1.17+ client to accept the server resource pack; they will automatically disconnect if they decline.
+# 强制 1.17+ 客户端接受服务器资源包；如果拒绝会自动断开连接。
 forced-use-1_17-resource-pack: false
-# The message to be displayed at the prompt when the 1.17+ client receives the server resource pack.
+# 1.17+ 客户端收到服务器资源包时在提示框中显示的消息。
 resource-pack-1_17-prompt: ''
 #
-# Caches light until chunks are unloaded to allow later chunk update packets as opposed to instantly uncaching when the first chunk data is sent.
-# Only disable this if you know what you are doing.
+# 缓存光照直到区块卸载，以允许后续区块更新包；而不是在首次发送区块数据后立即取消缓存。
+# 只有在你知道自己在做什么时才禁用此项。
 cache-1_17-light: true
 #
-# Force-update 1.19.4+ player's inventory when they try to swap armor in a pre-occupied slot.
+# 当 1.19.4+ 玩家试图在已有物品的槽位切换盔甲时，强制更新其背包。
 armor-toggle-fix: true
 #
-# Get the world names which should be returned for each vanilla dimension
+# 获取每个原版维度应返回的世界名称。
 map-1_16-world-names:
   overworld: "minecraft:overworld"
   nether: "minecraft:the_nether"
   end: "minecraft:the_end"
 #
-# If disabled, tamed cats will be displayed as ocelots to 1.14+ clients on 1.13 servers. Otherwise, ocelots (tamed and untamed) will be displayed as cats.
+# 禁用时，1.13 服务器上的已驯服猫会在 1.14+ 客户端显示为豹猫。否则，豹猫（驯服与未驯服）都会显示为猫。
 translate-ocelot-to-cat: false
 #
-# Determines the value sent to 1.19+ clients on join if currently not accessible by ViaVersion.
-# It is not recommended to fake this value if your server is running 1.19 or later, as 1.20.5 have stricter chat handling and may get kicked otherwise.
+# 如果 ViaVersion 当前无法访问安全聊天状态，此项决定玩家加入时发送给 1.19+ 客户端的值。
+# 如果服务器运行 1.19 或更高版本，不建议伪造此值；1.20.5 的聊天处理更严格，否则可能被踢出。
 enforce-secure-chat: false
 #
-# Handles items with invalid count values (higher than max stack size) on 1.20.3 servers.
+# 处理 1.20.3 服务器上数量值无效（高于最大堆叠数）的物品。
 handle-invalid-item-count: false
 #
-# Hides scoreboard numbers for 1.20.3+ clients on older server versions.
+# 在旧版服务器上为 1.20.3+ 客户端隐藏计分板数字。
 hide-scoreboard-numbers: false
 #
-# Fixes 1.21+ clients on 1.20.5 servers placing water/lava buckets at the wrong location when moving fast, NOTE: This may cause issues with anti-cheat plugins.
+# 修复 1.21+ 客户端在 1.20.5 服务器上高速移动时水/岩浆桶放置位置错误的问题。注意：这可能影响反作弊插件。
 fix-1_21-placement-rotation: true
 #
-# If enabled, cancel swing packets sent while having an inventory opened on 1.15.2 and below servers. This can cause false positives with anti-cheat plugins.
+# 启用后，在 1.15.2 及以下服务器中，当玩家打开背包时取消挥手数据包。这可能导致反作弊误判。
 cancel-swing-in-inventory: true
 #
 #----------------------------------------------------------#
-#             1.9+ CLIENTS ON 1.8 SERVERS OPTIONS          #
+#              1.9+ 客户端连接 1.8 服务器选项              #
 #----------------------------------------------------------#
 #
-# No collide options, these allow you to configure how collision works.
-# Do you want us to prevent collision?
+# 无碰撞选项，用于配置碰撞工作方式。
+# 是否阻止碰撞？
 prevent-collision: true
-# If the above is true, should we automatically team players until you do?
+# 若上方为 true，是否自动为玩家分队，直到你自行处理？
 auto-team: true
-# When enabled, 1.9+ will be able to block by using shields
+# 启用后，1.9+ 玩家可以使用盾牌格挡。
 shield-blocking: true
-# If this setting is active, the main hand is used instead of the off-hand to trigger the blocking of the player.
-# With the main hand, the blocking starts way faster.
-# (Requires "show-shield-when-sword-in-hand" to be disabled)
+# 启用后，使用主手而不是副手触发玩家格挡。
+# 使用主手时，格挡开始得更快。
+# （需要禁用 "show-shield-when-sword-in-hand"）
 no-delay-shield-blocking: false
-# If this setting is active, the shield will appear immediately for 1.9+ when you hold a sword in your main hand.
-# The shield disappears when you switch to another item.
-# (Requires "shield-blocking" to be enabled)
+# 启用后，当 1.9+ 玩家主手持剑时会立即显示盾牌。
+# 切换到其他物品时盾牌会消失。
+# （需要启用 "shield-blocking"）
 show-shield-when-sword-in-hand: false
-# Enable player tick simulation, this fixes eating, drinking, nether portals.
+# 启用玩家 tick 模拟，可修复进食、饮水、下界传送门等问题。
 simulate-pt: true
-# Should we use nms player to simulate packets, (may fix anti-cheat issues)
+# 是否使用 NMS 玩家来模拟数据包（可能修复反作弊问题）。
 nms-player-ticking: true
-# Should we patch boss bars so they work? (Default: true, disable if you're having issues)
+# 是否修补 Boss 栏，使其正常工作？（默认 true，如遇问题可禁用）
 bossbar-patch: true
-# If your boss bar flickers on 1.9+, set this to 'true'. It will keep all boss bars on 100% (not recommended)
+# 如果 1.9+ 的 Boss 栏闪烁，将此项设为 true。它会让所有 Boss 栏保持 100%（不推荐）。
 bossbar-anti-flicker: false
-# This will show the new effect indicator in the top-right corner for 1.9+ players.
+# 为 1.9+ 玩家在右上角显示新的效果指示器。
 use-new-effect-indicator: true
-# Show the new death messages for 1.9+ on the death screen
+# 在死亡界面为 1.9+ 显示新的死亡消息。
 use-new-deathmessages: true
-# Should we cache our items, this will prevent the server from being lagged out, however, the cost is a constant task caching items
+# 是否缓存物品。可防止服务器被拖慢，但代价是需要一个持续缓存物品的任务。
 item-cache: true
-# Should we replace extended pistons to fix 1.10.1 (Only on chunk loading)?
+# 是否替换伸出的活塞以修复 1.10.1（仅在区块加载时）。
 replace-pistons: false
-# What id should we replace with, default is air. (careful of players getting stuck standing on them)
+# 替换成什么 ID，默认是空气。（注意玩家可能会卡在上面）
 replacement-piston-id: 0
-# Fix 1.9+ clients not rendering the far away chunks and improve chunk rendering when moving fast (Increases network usage and decreases client fps slightly)
+# 修复 1.9+ 客户端不渲染远处区块的问题，并改善高速移动时的区块渲染（会稍微增加网络用量并降低客户端 FPS）。
 chunk-border-fix: false
-# Allows 1.9+ left-handedness (main hand) on 1.8 servers
+# 允许 1.9+ 玩家在 1.8 服务器上使用左手习惯（主手）。
 left-handed-handling: true
-# Tries to cancel block break/place sounds sent by 1.8 servers to 1.9+ clients to prevent them from playing twice
+# 尝试取消 1.8 服务器发送给 1.9+ 客户端的破坏/放置方块音效，防止播放两次。
 cancel-block-sounds: true
-# If enabled, 1.21.11+ clients on 1.8 servers will get wider entity hitboxes when attacking with items
+# 启用后，1.21.11+ 客户端在 1.8 服务器上使用物品攻击时会获得更宽的实体碰撞箱。
 use-1_8-hitbox-margin: true

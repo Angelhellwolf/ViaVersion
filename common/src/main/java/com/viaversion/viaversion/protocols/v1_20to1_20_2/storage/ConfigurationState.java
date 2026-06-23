@@ -82,7 +82,7 @@ public class ConfigurationState implements StorableObject {
         final QueuedPacket queued = toQueuedPacket(wrapper, false, false);
         final int bytes = queued.buf().readableBytes();
         if (queuedServerboundPackets >= MAX_SERVERBOUND_QUEUED_PACKETS || queuedServerboundBytes + bytes > MAX_SERVERBOUND_QUEUED_BYTES) {
-            wrapper.user().disconnect("Sent too many packets during config phase");
+            wrapper.user().disconnect("配置阶段发送的数据包过多");
             return;
         }
         queuedServerboundPackets++;

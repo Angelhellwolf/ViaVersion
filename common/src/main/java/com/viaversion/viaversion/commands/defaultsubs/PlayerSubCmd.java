@@ -33,7 +33,7 @@ public class PlayerSubCmd implements ViaSubCommand {
 
     @Override
     public String description() {
-        return "Shows connection information about one or all players.";
+        return "显示一个或所有玩家的连接信息。";
     }
 
     @Override
@@ -52,12 +52,12 @@ public class PlayerSubCmd implements ViaSubCommand {
         for (final UserConnection connection : Via.getManager().getConnectionManager().getConnections()) {
             final ProtocolInfo info = connection.getProtocolInfo();
             if (args[0].equalsIgnoreCase(info.getUsername()) || all) {
-                sendMessage(sender, "&7[&6" + info.getUsername() + "&7] UUID: &2" + info.getUuid() + " &7Client protocol: &2" + info.protocolVersion().getName() + " &7Server protocol: &2" + info.serverProtocolVersion().getName() + " &7Client: &2" + connection.isClientSide());
+                sendMessage(sender, "&7[&6" + info.getUsername() + "&7] UUID：&2" + info.getUuid() + " &7客户端协议：&2" + info.protocolVersion().getName() + " &7服务器协议：&2" + info.serverProtocolVersion().getName() + " &7是否为客户端侧：&2" + connection.isClientSide());
                 any = true;
             }
         }
         if (!any) {
-            sendMessage(sender, all ? "&cNo players found!" : "&cNo player found with the name: " + args[0]);
+            sendMessage(sender, all ? "&c未找到玩家！" : "&c未找到名称为 " + args[0] + " 的玩家");
         }
         return true;
     }

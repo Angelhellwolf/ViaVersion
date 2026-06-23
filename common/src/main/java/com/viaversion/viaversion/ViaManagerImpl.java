@@ -122,7 +122,7 @@ public class ViaManagerImpl implements ViaManager {
         try {
             injector.inject();
         } catch (Exception e) {
-            platform.getLogger().log(Level.SEVERE, "ViaVersion failed to inject:", e);
+            platform.getLogger().log(Level.SEVERE, "ViaVersion 注入失败：", e);
             return;
         }
 
@@ -152,24 +152,24 @@ public class ViaManagerImpl implements ViaManager {
         ServerProtocolVersion protocolVersion = protocolManager.getServerProtocolVersion();
         if (protocolVersion.isKnown()) {
             if (platform.isProxy()) {
-                platform.getLogger().info("ViaVersion detected lowest supported version by the proxy: " + protocolVersion.lowestSupportedProtocolVersion());
-                platform.getLogger().info("Highest supported version by the proxy: " + protocolVersion.highestSupportedProtocolVersion());
+                platform.getLogger().info("ViaVersion 检测到代理支持的最低版本：" + protocolVersion.lowestSupportedProtocolVersion());
+                platform.getLogger().info("代理支持的最高版本：" + protocolVersion.highestSupportedProtocolVersion());
                 if (debugHandler.enabled()) {
-                    platform.getLogger().info("Supported version range: " + Arrays.toString(protocolVersion.supportedProtocolVersions().toArray(new ProtocolVersion[0])));
+                    platform.getLogger().info("支持的版本范围：" + Arrays.toString(protocolVersion.supportedProtocolVersions().toArray(new ProtocolVersion[0])));
                 }
             } else {
-                platform.getLogger().info("ViaVersion detected server version: " + protocolVersion.highestSupportedProtocolVersion());
+                platform.getLogger().info("ViaVersion 检测到服务器版本：" + protocolVersion.highestSupportedProtocolVersion());
             }
 
             if (!protocolManager.isWorkingPipe()) {
-                platform.getLogger().warning("ViaVersion does not have any compatible versions for this server version!");
-                platform.getLogger().warning("ViaVersion only supports newer client versions. Use ViaBackwards to allow older versions (ViaRewind for 1.7/1.8) to join.");
-                platform.getLogger().warning("Get setup help at https://viaversion.com/setup or download ViaBackwards/ViaRewind directly at https://ci.viaversion.com/");
-                platform.getLogger().warning("Need more help? Join our Discord at https://viaversion.com/discord");
+                platform.getLogger().warning("ViaVersion 没有适用于此服务器版本的兼容版本！");
+                platform.getLogger().warning("ViaVersion 只支持较新的客户端版本。若要允许较旧版本加入，请使用 ViaBackwards（1.7/1.8 使用 ViaRewind）。");
+                platform.getLogger().warning("安装帮助：https://viaversion.com/setup，或直接下载 ViaBackwards/ViaRewind：https://ci.viaversion.com/");
+                platform.getLogger().warning("需要更多帮助？加入我们的 Discord：https://viaversion.com/discord");
             } else if (protocolVersion.highestSupportedProtocolVersion().olderThan(ProtocolVersion.v1_16)) {
-                platform.getLogger().warning("This version of Minecraft is extremely outdated and support for it has reached its end of life. "
-                    + "You will still be able to run Via on this Minecraft version, but we will prioritize issues with legacy Minecraft versions less. "
-                    + "Please consider updating to give your players a better experience and to avoid issues that have long been fixed.");
+                platform.getLogger().warning("此 Minecraft 版本非常陈旧，并且支持生命周期已经结束。"
+                    + "你仍然可以在此 Minecraft 版本上运行 Via，但旧版 Minecraft 的问题优先级会更低。"
+                    + "请考虑更新，以给玩家更好的体验并避免早已修复的问题。");
             }
         }
 
@@ -222,36 +222,36 @@ public class ViaManagerImpl implements ViaManager {
 
             protocolManager.setServerProtocol(versionInfo);
         } catch (Exception e) {
-            platform.getLogger().log(Level.SEVERE, "ViaVersion failed to get the server protocol!", e);
+            platform.getLogger().log(Level.SEVERE, "ViaVersion 获取服务器协议失败！", e);
         }
     }
 
     public void destroy() {
         if (platform.couldBeReloading()) {
-            platform.getLogger().info("ViaVersion is disabling. If this is a reload and you experience issues, please reboot instead.");
+            platform.getLogger().info("ViaVersion 正在禁用。如果这是 reload 且遇到问题，请改为重启服务器。");
         }
 
         try {
             injector.uninject();
         } catch (Exception e) {
-            platform.getLogger().log(Level.SEVERE, "ViaVersion failed to uninject:", e);
+            platform.getLogger().log(Level.SEVERE, "ViaVersion 取消注入失败：", e);
         }
 
         loader.unload();
         scheduler.shutdown();
 
-        platform.getLogger().info("ViaVersion has been disabled; uninjected the platform and shut down the scheduler.");
+        platform.getLogger().info("ViaVersion 已禁用；已取消平台注入并关闭调度器。");
     }
 
     private void checkJavaVersion() {
         int javaVersion = Runtime.version().feature();
         if (javaVersion < 17) {
-            platform.getLogger().warning("You are running an outdated Java version, please update it to at least Java 21 (your version is " + javaVersion + ").");
-            platform.getLogger().warning("ViaVersion no longer officially supports this version of Java, only offering unsupported compatibility builds.");
-            platform.getLogger().warning("See https://github.com/ViaVersion/ViaVersion/releases/tag/5.0.0 for more information.");
+            platform.getLogger().warning("你正在运行过时的 Java 版本，请至少更新到 Java 21（当前版本为 " + javaVersion + "）。");
+            platform.getLogger().warning("ViaVersion 不再正式支持此 Java 版本，只提供不受支持的兼容构建。");
+            platform.getLogger().warning("更多信息请见 https://github.com/ViaVersion/ViaVersion/releases/tag/5.0.0。");
         } else if (javaVersion < 21) {
-            platform.getLogger().warning("Please update your Java runtime to at least Java 21 (your version is " + javaVersion + ").");
-            platform.getLogger().warning("At some point in the future, ViaVersion will no longer be compatible with this version of Java.");
+            platform.getLogger().warning("请将 Java 运行时至少更新到 Java 21（当前版本为 " + javaVersion + "）。");
+            platform.getLogger().warning("未来某个版本中，ViaVersion 将不再兼容此 Java 版本。");
         }
     }
 
@@ -266,18 +266,18 @@ public class ViaManagerImpl implements ViaManager {
             // Found something
             if (!found) {
                 platform.getLogger().severe("************************************************");
-                platform.getLogger().severe("You are using unsupported software and may encounter unforeseeable issues.");
+                platform.getLogger().severe("你正在使用不受支持的软件，可能会遇到不可预见的问题。");
                 platform.getLogger().severe("");
                 found = true;
             }
 
-            platform.getLogger().severe("We strongly advise against using " + match + ":");
+            platform.getLogger().severe("我们强烈建议不要使用 " + match + "：");
             platform.getLogger().severe(software.getReason());
             platform.getLogger().severe("");
         }
 
         if (found) {
-            platform.getLogger().severe("We will not provide support in case you encounter issues possibly related to this software.");
+            platform.getLogger().severe("如果你遇到的问题可能与此软件有关，我们将不会提供支持。");
             platform.getLogger().severe("************************************************");
         }
     }

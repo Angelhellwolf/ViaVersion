@@ -143,8 +143,8 @@ public class AbstractViaConfig extends Config implements ViaVersionConfig {
         chunkBorderFix = getBoolean("chunk-border-fix", false);
         autoTeam = getBoolean("auto-team", true);
         blockedProtocolVersions = loadBlockedProtocolVersions();
-        blockedDisconnectMessage = getString("block-disconnect-msg", "You are using an unsupported Minecraft version!");
-        reloadDisconnectMessage = getString("reload-disconnect-msg", "Server reload, please rejoin!");
+        blockedDisconnectMessage = getString("block-disconnect-msg", "你正在使用不受支持的 Minecraft 版本！");
+        reloadDisconnectMessage = getString("reload-disconnect-msg", "服务器正在重载，请重新加入！");
         teamColourFix = getBoolean("team-colour-fix", true);
         disable1_13TabComplete = getBoolean("disable-1_13-auto-complete", false);
         serversideBlockConnections = getBoolean("serverside-blockconnections", true);
@@ -207,11 +207,11 @@ public class AbstractViaConfig extends Config implements ViaVersionConfig {
             // 5.5.0 pps changes
             ConfigSection section = getSection("packet-limiter");
             section.set("max-per-second", original.getInt("max-pps", -1));
-            section.set("max-per-second-kick-message", original.getString("max-pps-kick-msg", "You are sending too many packets!"));
+            section.set("max-per-second-kick-message", original.getString("max-pps-kick-msg", "你发送的数据包过多！"));
             section.set("sustained-max-per-second", original.getInt("tracking-warning-pps", -1));
             section.set("sustained-threshold", original.getInt("tracking-max-warnings", 3));
             section.set("sustained-period-seconds", original.getInt("tracking-period", 7));
-            section.set("sustained-kick-message", original.getString("tracking-max-kick-msg", "You are sending too many packets, :("));
+            section.set("sustained-kick-message", original.getString("tracking-max-kick-msg", "你发送的数据包过多 :("));
             modified = true;
         }
 
@@ -241,8 +241,8 @@ public class AbstractViaConfig extends Config implements ViaVersionConfig {
     }
 
     private BlockedProtocolVersions loadBlockedProtocolVersions() {
-        List<Integer> blockProtocols = getListSafe("block-protocols", Integer.class, "Invalid blocked version protocol found in config: '%s'");
-        List<String> blockVersions = getListSafe("block-versions", String.class, "Invalid blocked version found in config: '%s'");
+        List<Integer> blockProtocols = getListSafe("block-protocols", Integer.class, "配置中发现无效的已阻止协议版本：'%s'");
+        List<String> blockVersions = getListSafe("block-versions", String.class, "配置中发现无效的已阻止版本：'%s'");
         ObjectSet<ProtocolVersion> blockedProtocols = blockProtocols.stream().map(ProtocolVersion::getProtocol).collect(ObjectOpenHashSet::of, ObjectSet::add, ObjectSet::addAll);
         ProtocolVersion lowerBound = ProtocolVersion.unknown;
         ProtocolVersion upperBound = ProtocolVersion.unknown;
@@ -261,12 +261,12 @@ public class AbstractViaConfig extends Config implements ViaVersionConfig {
 
                 if (c == '<') {
                     if (lowerBound.isKnown()) {
-                        logger.warning("Already set lower bound " + lowerBound + " overridden by " + protocolVersion.getName());
+                        logger.warning("已设置的下限 " + lowerBound + " 被 " + protocolVersion.getName() + " 覆盖");
                     }
                     lowerBound = protocolVersion;
                 } else {
                     if (upperBound.isKnown()) {
-                        logger.warning("Already set upper bound " + upperBound + " overridden by " + protocolVersion.getName());
+                        logger.warning("已设置的上限 " + upperBound + " 被 " + protocolVersion.getName() + " 覆盖");
                     }
                     upperBound = protocolVersion;
                 }
@@ -280,7 +280,7 @@ public class AbstractViaConfig extends Config implements ViaVersionConfig {
 
             // Add single protocol version and check for duplication
             if (!blockedProtocols.add(protocolVersion)) {
-                logger.warning("Duplicated blocked protocol version " + protocolVersion);
+                logger.warning("重复的已阻止协议版本 " + protocolVersion);
             }
         }
 
@@ -290,7 +290,7 @@ public class AbstractViaConfig extends Config implements ViaVersionConfig {
             final ProtocolVersion finalUpperBound = upperBound;
             blockedProtocols.removeIf(version -> {
                 if (finalLowerBound.isKnown() && version.olderThan(finalLowerBound) || finalUpperBound.isKnown() && version.newerThan(finalUpperBound)) {
-                    logger.warning("Blocked protocol version " + version + " already covered by upper or lower bound");
+                    logger.warning("已阻止协议版本 " + version + " 已被上限或下限覆盖");
                     return true;
                 }
                 return false;
@@ -305,11 +305,11 @@ public class AbstractViaConfig extends Config implements ViaVersionConfig {
         return new RateLimitConfig(
             section.getBoolean("enabled", true),
             maxPerSecond != -1 ? maxPerSecond * countMultiplier : -1,
-            section.getString("max-per-second-kick-message", "You are sending too many packets!"),
+            section.getString("max-per-second-kick-message", "你发送的数据包过多！"),
             sustainedMaxPerSecond != -1 ? sustainedMaxPerSecond * countMultiplier : -1,
             section.getInt("sustained-threshold", 3),
             TimeUnit.SECONDS.toNanos(section.getInt("sustained-period-seconds", 6)),
-            section.getString("sustained-kick-message", "You are sending too many packets, :("),
+            section.getString("sustained-kick-message", "你发送的数据包过多 :("),
             placeholder
         );
     }
@@ -317,7 +317,7 @@ public class AbstractViaConfig extends Config implements ViaVersionConfig {
     private @Nullable ProtocolVersion protocolVersion(String s) {
         ProtocolVersion protocolVersion = ProtocolVersion.getClosest(s);
         if (protocolVersion == null) {
-            logger.warning("Unknown protocol version in block-versions: " + s);
+            logger.warning("block-versions 中存在未知协议版本：" + s);
             return null;
         }
         return protocolVersion;

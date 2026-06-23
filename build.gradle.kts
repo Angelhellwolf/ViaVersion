@@ -6,7 +6,7 @@ plugins {
 allprojects {
     group = "com.viaversion"
     version = property("projectVersion") as String // from gradle.properties
-    description = "Allows the connection of newer clients to older server versions for Minecraft servers."
+    description = "允许较新版本的 Minecraft 客户端连接到较旧版本的服务器。"
 }
 
 val main = setOf(

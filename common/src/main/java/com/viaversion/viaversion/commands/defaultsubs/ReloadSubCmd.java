@@ -29,13 +29,13 @@ public class ReloadSubCmd implements ViaSubCommand {
 
     @Override
     public String description() {
-        return "Reload the config from the disk.";
+        return "从磁盘重新加载配置。";
     }
 
     @Override
     public boolean execute(ViaCommandSender sender, String[] args) {
         Via.getManager().getConfigurationProvider().reloadConfigs();
-        sendMessage(sender, "&6Configuration successfully reloaded! Some config options may require a restart to take effect.");
+        sendMessage(sender, "&6配置已成功重新加载！部分配置项可能需要重启后才会生效。");
         return true;
     }
 }

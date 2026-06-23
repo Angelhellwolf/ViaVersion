@@ -30,18 +30,18 @@ public class DumpSubCmd implements ViaSubCommand {
 
     @Override
     public String description() {
-        return "Dump information about your platform implementation, this is helpful if you report bugs.";
+        return "导出平台实现信息，提交问题时很有用。";
     }
 
     @Override
     public boolean execute(final ViaCommandSender sender, final String[] args) {
         DumpUtil.postDump(sender.getUUID()).whenComplete((url, e) -> {
             if (e != null) {
-                sender.sendMessage("§4" + e.getMessage());
+                sendMessage(sender, "&4" + e.getMessage());
                 return;
             }
 
-            sender.sendMessage("§2We've made a dump with useful information, report your issue and provide this url: " + url);
+            sendMessage(sender, "&2已生成包含有用信息的 dump；提交问题时请附上此链接：" + url);
         });
         return true;
     }

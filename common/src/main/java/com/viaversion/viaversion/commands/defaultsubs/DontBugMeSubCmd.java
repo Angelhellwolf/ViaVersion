@@ -31,7 +31,7 @@ public class DontBugMeSubCmd implements ViaSubCommand {
 
     @Override
     public String description() {
-        return "Toggle checking for updates.";
+        return "切换更新检查。";
     }
 
     @Override
@@ -41,7 +41,7 @@ public class DontBugMeSubCmd implements ViaSubCommand {
 
         config.setCheckForUpdates(newValue);
         config.save();
-        sendMessage(sender, "&6We will %snotify &6you about updates.", (newValue ? "&a" : "&cnot "));
+        sendMessage(sender, "&6现在%s&6通知你可用更新。", (newValue ? "&a会" : "&c不会"));
 
         return true;
     }

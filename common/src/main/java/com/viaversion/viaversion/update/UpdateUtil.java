@@ -58,32 +58,32 @@ public final class UpdateUtil {
 
     private static @Nullable Pair<Level, String> getUpdateMessage(boolean console) {
         if (Via.getPlatform().getPluginVersion().equals("${version}")) {
-            return new Pair<>(Level.WARNING, "You are using a debug/custom version, consider updating.");
+            return new Pair<>(Level.WARNING, "你正在使用调试版/自定义版本，建议更新。");
         }
 
         String newestString;
         try {
             newestString = getNewestVersion();
         } catch (IOException | JsonParseException ignored) {
-            return console ? new Pair<>(Level.WARNING, "Could not check for updates, check your connection.") : null;
+            return console ? new Pair<>(Level.WARNING, "无法检查更新，请检查你的网络连接。") : null;
         }
 
         Version current;
         try {
             current = new Version(Via.getPlatform().getPluginVersion());
         } catch (IllegalArgumentException e) {
-            return new Pair<>(Level.INFO, "You are using a custom version, consider updating.");
+            return new Pair<>(Level.INFO, "你正在使用自定义版本，建议更新。");
         }
 
         Version newest = new Version(newestString);
         if (current.compareTo(newest) < 0) {
-            return new Pair<>(Level.WARNING, "There is a newer plugin version available: " + newest + ", you're on: " + current);
+            return new Pair<>(Level.WARNING, "有新的插件版本可用：" + newest + "，当前版本：" + current);
         } else if (console && current.compareTo(newest) != 0) {
             String tag = current.getTag().toLowerCase(Locale.ROOT);
             if (tag.endsWith("dev") || tag.endsWith("snapshot")) {
-                return new Pair<>(Level.INFO, "You are running a development version of the plugin, please report any bugs to GitHub.");
+                return new Pair<>(Level.INFO, "你正在运行插件开发版，如遇问题请到 GitHub 反馈。");
             } else {
-                return new Pair<>(Level.WARNING, "You are running a newer version of the plugin than is released!");
+                return new Pair<>(Level.WARNING, "你正在运行比已发布版本更新的插件版本！");
             }
         }
         return null;

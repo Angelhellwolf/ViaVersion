@@ -98,7 +98,7 @@ public class ViaCommandHandler implements ViaVersionCommand {
         }
 
         if (!hasPermissions) {
-            sender.sendMessage(color("&cYou are not allowed to use this command!"));
+            sender.sendMessage(color("&c你没有权限使用此命令！"));
             return false;
         }
 
@@ -108,21 +108,21 @@ public class ViaCommandHandler implements ViaVersionCommand {
         }
 
         if (!hasSubCommand(args[0])) {
-            sender.sendMessage(color("&cThis command does not exist."));
+            sender.sendMessage(color("&c此命令不存在。"));
             showHelp(sender);
             return false;
         }
         ViaSubCommand handler = getSubCommand(args[0]);
 
         if (!hasPermission(sender, handler.permission())) {
-            sender.sendMessage(color("&cYou are not allowed to use this command!"));
+            sender.sendMessage(color("&c你没有权限使用此命令！"));
             return false;
         }
 
         String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
         boolean result = handler.execute(sender, subArgs);
         if (!result) {
-            sender.sendMessage("Usage: /viaversion " + handler.usage());
+            sender.sendMessage("用法：/viaversion " + handler.usage());
         }
         return result;
     }
@@ -181,11 +181,11 @@ public class ViaCommandHandler implements ViaVersionCommand {
     public void showHelp(ViaCommandSender sender) {
         Set<ViaSubCommand> allowed = calculateAllowedCommands(sender);
         if (allowed.isEmpty()) {
-            sender.sendMessage(color("&cYou are not allowed to use these commands!"));
+            sender.sendMessage(color("&c你没有权限使用这些命令！"));
             return;
         }
         sender.sendMessage(color("&aViaVersion &c" + Via.getPlatform().getPluginVersion()));
-        sender.sendMessage(color("&6Commands:"));
+        sender.sendMessage(color("&6命令："));
         for (ViaSubCommand cmd : allowed) {
             sender.sendMessage(color(String.format("&2/viaversion %s &7- &6%s", cmd.usage(), cmd.description())));
         }

@@ -32,7 +32,7 @@ public class DisplayLeaksSubCmd implements ViaSubCommand {
 
     @Override
     public String description() {
-        return "Try to hunt memory leaks!";
+        return "尝试追踪内存泄漏！";
     }
 
     @Override
@@ -46,12 +46,12 @@ public class DisplayLeaksSubCmd implements ViaSubCommand {
             try {
                 ResourceLeakDetector.Level level = ResourceLeakDetector.Level.valueOf(args[0]);
                 ResourceLeakDetector.setLevel(level);
-                sendMessage(sender, "&6Set leak detector level to &2" + level);
+                sendMessage(sender, "&6已将泄漏检测等级设为 &2" + level);
             } catch (IllegalArgumentException e) {
-                sendMessage(sender, "&cInvalid level (" + Arrays.toString(ResourceLeakDetector.Level.values()) + ")");
+                sendMessage(sender, "&c无效等级（" + Arrays.toString(ResourceLeakDetector.Level.values()) + "）");
             }
         } else {
-            sendMessage(sender, "&6Current leak detection level is &2" + ResourceLeakDetector.getLevel());
+            sendMessage(sender, "&6当前泄漏检测等级为 &2" + ResourceLeakDetector.getLevel());
         }
         return true;
     }

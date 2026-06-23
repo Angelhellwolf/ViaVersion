@@ -34,12 +34,12 @@ public class DebugSubCmd implements ViaSubCommand {
 
     @Override
     public String description() {
-        return "Toggle various debug modes.";
+        return "切换各种调试模式。";
     }
 
     @Override
     public String usage() {
-        return "debug [clear|pre|post], or debug <add|remove> <packet>";
+        return "debug [clear|pre|post]，或 debug <add|remove> <packet>";
     }
 
     @Override
@@ -47,30 +47,30 @@ public class DebugSubCmd implements ViaSubCommand {
         final DebugHandler debug = Via.getManager().debugHandler();
         if (args.length == 0) {
             Via.getManager().debugHandler().setEnabled(!Via.getManager().debugHandler().enabled());
-            sendMessage(sender, "&6Debug mode is now %s", (Via.getManager().debugHandler().enabled() ? "&aenabled" : "&cdisabled"));
+            sendMessage(sender, "&6调试模式现在已%s", (Via.getManager().debugHandler().enabled() ? "&a启用" : "&c禁用"));
             return true;
         } else if (args.length == 1) {
             if (args[0].equalsIgnoreCase("clear")) {
                 debug.clearPacketTypesToLog();
-                sendMessage(sender, "&6Cleared packet types to log");
+                sendMessage(sender, "&6已清空要记录的数据包类型");
                 return true;
             } else if (args[0].equalsIgnoreCase("pre")) {
                 debug.setLogPrePacketTransform(!debug.logPrePacketTransform());
-                sendMessage(sender, "&6Pre transform packet logging is now %s", (debug.logPrePacketTransform() ? "&aenabled" : "&cdisabled"));
+                sendMessage(sender, "&6转换前数据包日志现在已%s", (debug.logPrePacketTransform() ? "&a启用" : "&c禁用"));
                 return true;
             } else if (args[0].equalsIgnoreCase("post")) {
                 debug.setLogPostPacketTransform(!debug.logPostPacketTransform());
-                sendMessage(sender, "&6Post transform packet logging is now %s", (debug.logPostPacketTransform() ? "&aenabled" : "&cdisabled"));
+                sendMessage(sender, "&6转换后数据包日志现在已%s", (debug.logPostPacketTransform() ? "&a启用" : "&c禁用"));
                 return true;
             }
         } else if (args.length == 2) {
             if (args[0].equalsIgnoreCase("add")) {
                 debug.addPacketTypeNameToLog(args[1].toUpperCase(Locale.ROOT));
-                sendMessage(sender, "&6Added packet type %s to debug logging", args[1]);
+                sendMessage(sender, "&6已将数据包类型 %s 加入调试日志", args[1]);
                 return true;
             } else if (args[0].equalsIgnoreCase("remove")) {
                 debug.removePacketTypeNameToLog(args[1].toUpperCase(Locale.ROOT));
-                sendMessage(sender, "&6Removed packet type %s from debug logging", args[1]);
+                sendMessage(sender, "&6已从调试日志移除数据包类型 %s", args[1]);
                 return true;
             }
         }
