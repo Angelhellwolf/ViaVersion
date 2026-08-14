@@ -104,9 +104,14 @@ public class BukkitViaMovementTransmitter extends MovementTransmitterProvider {
                     Object entityPlayer = getHandle.invoke(player);
                     Object pc = connection.get(entityPlayer);
                     if (pc != null) {
-                        handleFlying.invoke(pc, (info.get(MovementTracker.class).isGround() ? idlePacket2 : idlePacket));
+                        MovementTracker movementTracker = info.get(MovementTracker.class);
+                        if (movementTracker == null) {
+                            return;
+                        }
+
+                        handleFlying.invoke(pc, movementTracker.isGround() ? idlePacket2 : idlePacket);
                         // Tick world
-                        info.get(MovementTracker.class).incrementIdlePacket();
+                        movementTracker.incrementIdlePacket();
                     }
                 } catch (IllegalAccessException | InvocationTargetException e) {
                     Via.getPlatform().getLogger().log(Level.WARNING, "Failed to handle idle packet", e);
